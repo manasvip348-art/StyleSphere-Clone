@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Checkout - StyleSphere</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="./css/style.css">
+
+
+<style>
+.checkout-card{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+.summary-card{
+    background:#f8f9fa;
+    border-radius:20px;
+    padding:25px;
+}
+.step-section{
+    display:none;
+}
+.step-section.active{
+    display:block;
+}
+</style>
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+
+<h3 class="fw-bold mb-4">Secure Checkout</h3>
+
+<div class="row">
+
+<!-- LEFT SIDE -->
+<div class="col-md-8">
+
+<!-- STEP 1: SHIPPING -->
+<div class="checkout-card step-section active" id="step1">
+
+<h5 class="mb-3">1. Shipping Information</h5>
+
+<div class="row g-3">
+<div class="col-md-6"><input class="form-control" placeholder="First Name" required></div>
+<div class="col-md-6"><input class="form-control" placeholder="Last Name" required></div>
+<div class="col-md-6"><input class="form-control" placeholder="Email"></div>
+<div class="col-md-6"><input class="form-control" placeholder="Phone"></div>
+<div class="col-12"><input class="form-control" placeholder="Address"></div>
+<div class="col-md-4"><input class="form-control" placeholder="City"></div>
+<div class="col-md-4"><input class="form-control" placeholder="State"></div>
+<div class="col-md-4"><input class="form-control" placeholder="ZIP Code"></div>
+</div>
+
+<button class="btn btn-dark w-100 mt-4" onclick="goToPayment()">
+Continue to Payment
+</button>
+
+</div>
+
+<!-- STEP 2: PAYMENT -->
+<div class="checkout-card step-section" id="step2">
+
+<h5 class="mb-3">2. Payment Method</h5>
+
+<div class="form-check">
+<input class="form-check-input" type="radio" checked>
+<label class="form-check-label">Credit / Debit Card</label>
+</div>
+
+<div class="form-check">
+<input class="form-check-input" type="radio">
+<label class="form-check-label">Cash on Delivery</label>
+</div>
+
+<button class="btn btn-success w-100 mt-4" onclick="confirmOrder()">
+Confirm Order
+</button>
+
+</div>
+
+<!-- STEP 3: SUCCESS -->
+<div class="checkout-card step-section text-center" id="step3">
+<h4 class="text-success">🎉 Order Placed Successfully!</h4>
+<p class="mt-3">Thank you for shopping with StyleSphere.</p>
+<button class="btn btn-dark mt-3" onclick="goHome()">Back to Home</button>
+</div>
+
+</div>
+
+<!-- RIGHT SIDE: SUMMARY -->
+<div class="col-md-4">
+
+<div class="summary-card">
+
+<h5 class="fw-bold mb-3">Order Summary</h5>
+
+<div id="orderItems"></div>
+
+<hr>
+
+<div class="d-flex justify-content-between">
+<span>Subtotal</span>
+<span id="subtotal"></span>
+</div>
+
+<div class="d-flex justify-content-between">
+<span>Shipping</span>
+<span id="shipping"></span>
+</div>
+
+<div class="d-flex justify-content-between">
+<span>Tax (5%)</span>
+<span id="tax"></span>
+</div>
+
+<hr>
+
+<div class="d-flex justify-content-between fw-bold fs-5">
+<span>Total</span>
+<span id="total"></span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+// ===== LOAD CART =====
+function getCart(){
+    const stored = localStorage.getItem("cart");
+    return stored ? JSON.parse(stored) : [];
+}
+
+const cart = getCart();
+const orderItems = document.getElementById("orderItems");
+
+let subtotal = 0;
+
+cart.forEach(item=>{
+    subtotal += item.price;
+
+    orderItems.innerHTML += `
+    <div class="d-flex justify-content-between mb-2">
+        <span>${item.name}</span>
+        <span>₹${item.price}</span>
+    </div>
+    `;
+});
+
+let shipping = subtotal > 0 ? 99 : 0;
+let tax = subtotal * 0.05;
+let total = subtotal + shipping + tax;
+
+document.getElementById("subtotal").innerText = "₹" + subtotal.toFixed(2);
+document.getElementById("shipping").innerText = "₹" + shipping.toFixed(2);
+document.getElementById("tax").innerText = "₹" + tax.toFixed(2);
+document.getElementById("total").innerText = "₹" + total.toFixed(2);
+
+// ===== STEP FLOW =====
+function goToPayment(){
+    document.getElementById("step1").classList.remove("active");
+    document.getElementById("step2").classList.add("active");
+}
+
+function confirmOrder(){
+    localStorage.removeItem("cart");
+    document.getElementById("step2").classList.remove("active");
+    document.getElementById("step3").classList.add("active");
+}
+
+function goHome(){
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>

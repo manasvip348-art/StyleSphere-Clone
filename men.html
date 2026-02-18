@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Men - StyleSphere</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+.product-card{
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.3s;
+}
+.product-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.1);
+}
+.ribbon{
+    position:absolute;
+    top:12px;
+    left:-6px;
+    background:#dc3545;
+    color:white;
+    padding:5px 18px;
+    font-size:12px;
+    transform:rotate(-20deg);
+}
+.heart{
+    position:absolute;
+    top:12px;
+    right:12px;
+    font-size:18px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top premium-nav">
+  <div class="container">
+
+    <a class="navbar-brand fw-bold" href="index.html">
+      StyleSphere
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+
+      <!-- Center Links -->
+      <ul class="navbar-nav mx-auto gap-3">
+        <li class="nav-item"><a class="nav-link" href="women.html">Women</a></li>
+        <li class="nav-item"><a class="nav-link" href="men.html">Men</a></li>
+        <li class="nav-item"><a class="nav-link" href="accessories.html">Accessories</a></li>
+        <li class="nav-item"><a class="nav-link text-danger fw-semibold" href="sale.html">Sale</a></li>
+      </ul>
+
+      <!-- Right Icons -->
+      <div class="d-flex align-items-center gap-3">
+
+        <!-- Search -->
+        <div class="search-box d-none d-md-block">
+          <input type="text" placeholder="Search products...">
+          <i class="bi bi-search"></i>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button class="icon-btn" onclick="toggleTheme()">
+          <i class="bi bi-moon"></i>
+        </button>
+
+        <!-- Cart -->
+        <button onclick="openCart()" class="position-relative">
+  <i class="bi bi-cart"></i>
+  <span class="cart-count">0</span>
+</button>
+
+
+      </div>
+
+    </div>
+  </div>
+</nav>
+<div class="container py-5">
+
+<!-- Header + Search -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+<h2 class="fw-bold">Men Collection</h2>
+<input type="text" id="search" class="form-control w-50" placeholder="Search products...">
+</div>
+
+<div class="row">
+
+<!-- FILTER SIDEBAR -->
+<div class="col-md-3">
+<div class="p-4 bg-white shadow rounded-4">
+
+<h6 class="fw-semibold mb-3">Filters</h6>
+
+<label class="small fw-semibold">Price Range</label>
+<div class="d-flex gap-2 mb-3">
+<input type="number" id="minPrice" class="form-control" value="0">
+<input type="number" id="maxPrice" class="form-control" value="6000">
+</div>
+
+<label class="small fw-semibold">Sort</label>
+<select id="sort" class="form-select">
+<option value="">Default</option>
+<option value="low">Price: Low → High</option>
+<option value="high">Price: High → Low</option>
+</select>
+
+</div>
+</div>
+
+<!-- PRODUCT GRID -->
+<div class="col-md-9">
+
+<div class="row g-4" id="products"></div>
+
+<nav>
+<ul class="pagination justify-content-center mt-5" id="pagination"></ul>
+</nav>
+
+</div>
+
+</div>
+</div>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal fade" id="quickModal">
+<div class="modal-dialog modal-lg modal-dialog-centered">
+<div class="modal-content">
+<div class="modal-body p-4" id="quickContent"></div>
+</div>
+</div>
+</div>
+
+<script>
+
+const productsData = [
+{id:1,name:"Leather Jacket",price:3200,sale:true,img:"https://source.unsplash.com/500x500/?men,jacket"},
+{id:2,name:"Casual Shirt",price:1400,sale:false,img:"https://source.unsplash.com/500x500/?men,shirt"},
+{id:3,name:"Denim Jeans",price:2600,sale:true,img:"https://source.unsplash.com/500x500/?men,jeans"},
+{id:4,name:"Formal Suit",price:5200,sale:false,img:"https://source.unsplash.com/500x500/?men,suit"},
+{id:5,name:"Graphic T-Shirt",price:900,sale:true,img:"https://source.unsplash.com/500x500/?men,tshirt"},
+{id:6,name:"Blazer",price:4100,sale:false,img:"https://source.unsplash.com/500x500/?men,blazer"}
+];
+
+let currentPage = 1;
+const perPage = 6;
+
+function render(){
+
+let min = parseInt(minPrice.value) || 0;
+let max = parseInt(maxPrice.value) || 9999;
+let searchVal = search.value.toLowerCase();
+let sortVal = sort.value;
+
+let filtered = productsData.filter(p =>
+p.price >= min &&
+p.price <= max &&
+p.name.toLowerCase().includes(searchVal)
+);
+
+if(sortVal === "low") filtered.sort((a,b)=>a.price-b.price);
+if(sortVal === "high") filtered.sort((a,b)=>b.price-a.price);
+
+let totalPages = Math.ceil(filtered.length/perPage);
+let start = (currentPage-1)*perPage;
+let paginated = filtered.slice(start,start+perPage);
+
+products.innerHTML="";
+
+paginated.forEach(p=>{
+products.innerHTML+=`
+<div class="col-md-6 col-lg-4">
+<div class="card product-card position-relative">
+${p.sale?'<div class="ribbon">SALE</div>':''}
+<i class="bi bi-heart heart"></i>
+<img src="${p.img}" class="card-img-top">
+<div class="card-body text-center">
+<h6 class="fw-semibold">${p.name}</h6>
+<p class="text-muted mb-2">₹${p.price}</p>
+
+<button onclick="addToCart('${p.name}', ${p.price}, '${p.img}')">
+Add to Cart
+</button>
+
+<button class="btn btn-outline-dark btn-sm w-100" onclick="quickView(${p.id})">Quick View</button>
+</div>
+</div>
+</div>`;
+});
+
+pagination.innerHTML="";
+for(let i=1;i<=totalPages;i++){
+pagination.innerHTML+=`
+<li class="page-item ${i===currentPage?'active':''}">
+<a class="page-link" onclick="goPage(${i})">${i}</a>
+</li>`;
+}
+}
+
+function goPage(p){
+currentPage = p;
+render();
+}
+
+function quickView(id){
+let p = productsData.find(x=>x.id===id);
+quickContent.innerHTML=`
+<div class="row">
+<div class="col-md-6">
+<img src="${p.img}" class="img-fluid rounded">
+</div>
+<div class="col-md-6 d-flex flex-column justify-content-center">
+<h3 class="fw-bold">${p.name}</h3>
+<p class="fs-5">₹${p.price}</p>
+<button onclick="addToCart('${p.name}', ${p.price}, '${p.img}')">
+Add to Cart
+</button>
+
+</div>
+</div>`;
+new bootstrap.Modal(quickModal).show();
+}
+
+minPrice.oninput = render;
+maxPrice.oninput = render;
+search.oninput = render;
+sort.onchange = render;
+
+render();
+
+</script>
+<!-- CART PANEL -->
+<div class="cart-panel">
+  <div class="cart-header d-flex justify-content-between">
+    <h5>Cart</h5>
+    <button class="btn-close" onclick="closeCart()"></button>
+  </div>
+
+  <div class="cart-body"></div>
+
+  <div class="cart-footer">
+    <h6>Total: <span class="cart-total">₹0</span></h6>
+    <a href="checkout.html" class="btn btn-dark w-100">
+  Checkout
+</a>
+
+  </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

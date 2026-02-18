@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleSphere</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./css/style.css">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top premium-nav">
+  <div class="container">
+
+    <a class="navbar-brand fw-bold" href="index.html">
+      StyleSphere
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+
+      <!-- Center Links -->
+      <ul class="navbar-nav mx-auto gap-3">
+        <li class="nav-item"><a class="nav-link" href="women.html">Women</a></li>
+        <li class="nav-item"><a class="nav-link" href="men.html">Men</a></li>
+        <li class="nav-item"><a class="nav-link" href="accessories.html">Accessories</a></li>
+        <li class="nav-item"><a class="nav-link text-danger fw-semibold" href="sale.html">Sale</a></li>
+      </ul>
+
+      <!-- Right Icons -->
+      <div class="d-flex align-items-center gap-3">
+
+        <!-- Search -->
+        <div class="search-box d-none d-md-block">
+          <input type="text" placeholder="Search products...">
+          <i class="bi bi-search"></i>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button class="icon-btn" onclick="toggleTheme()">
+          <i class="bi bi-moon"></i>
+        </button>
+
+        <!-- Cart -->
+       <button onclick="openCart()" class="position-relative">
+  <i class="bi bi-cart"></i>
+  <span class="cart-count">0</span>
+</button>
+
+
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero position-relative text-center">
+
+  <img src="fashion.jpg"
+       class="w-100"
+       style="height:95vh; object-fit:cover;">
+
+  <div class="hero-content position-absolute top-50 start-50 translate-middle text-white">
+    <h1>Elevate Your Style</h1>
+    <p>Premium fashion curated for you</p>
+  </div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+<section class="container py-5">
+  <h2 class="text-center mb-5 fw-bold">Shop by Category</h2>
+
+  <div class="row g-4">
+
+    <div class="col-md-4">
+      <div class="category-card" onclick="location.href='women.html'">
+        <img src="women.jpg">
+        <div class="category-overlay">Women</div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="category-card" onclick="location.href='men.html'">
+        <img src="men.jpg">
+        <div class="category-overlay">Men</div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="category-card" onclick="location.href='accessories.html'">
+        <img src="acc.jpg">
+        <div class="category-overlay">Accessories</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer py-5">
+  <div class="container">
+    <div class="row g-4">
+
+      <div class="col-md-3">
+        <h5 class="fw-bold">StyleSphere</h5>
+        <p>Premium curated fashion store for modern shoppers.</p>
+      </div>
+
+      <div class="col-md-3">
+        <h6>Shop</h6>
+        <ul>
+          <li><a href="women.html">Women</a></li>
+          <li><a href="men.html">Men</a></li>
+          <li><a href="accessories.html">Accessories</a></li>
+          <li><a href="sale.html">Sale</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3">
+        <h6>Company</h6>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3">
+        <h6>Newsletter</h6>
+        <input type="email" class="form-control mb-2" placeholder="Your email">
+        <button class="btn btn-light w-100 premium-btn-dark">Subscribe</button>
+      </div>
+
+    </div>
+
+    <hr class="mt-4">
+
+    <div class="text-center small">
+      © 2026 StyleSphere. All rights reserved.
+    </div>
+
+  </div>
+</footer>
+
+<!-- CART PANEL -->
+<div class="cart-panel">
+  <div class="cart-header d-flex justify-content-between align-items-center">
+    <h5>Shopping Cart</h5>
+    <button class="btn-close" onclick="closeCart()"></button>
+  </div>
+  <div class="cart-body"></div>
+  <div class="cart-footer">
+    <h6>Total: ₹0</h6>
+    <button class="btn btn-dark w-100">Checkout</button>
+  </div>
+</div>
+
+<script>
+function toggleTheme(){
+  document.body.classList.toggle("dark-mode");
+}
+
+function openCart(){
+  document.querySelector(".cart-panel").classList.add("active");
+}
+
+function closeCart(){
+  document.querySelector(".cart-panel").classList.remove("active");
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- CART PANEL -->
+<div class="cart-panel">
+
+  <div class="cart-header">
+    <h5>Cart</h5>
+    <button onclick="closeCart()">X</button>
+  </div>
+
+  <!-- ONLY ITEMS GO HERE -->
+  <div class="cart-body"></div>
+
+  <!-- CHECKOUT MUST BE HERE -->
+  <div class="cart-footer">
+    <h6>Total: <span class="cart-total">₹0</span></h6>
+<button type="button"
+        class="btn btn-dark w-100"
+        id="checkoutBtn">
+  Checkout
+</button>
+
+  </div>
+
+</div>
+
+>
+<script src="js/cart.js"></script>
+
+</body>
+</html>
